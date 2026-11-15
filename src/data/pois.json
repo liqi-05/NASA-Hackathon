@@ -1,0 +1,124 @@
+[
+  {
+    "id": "jezero",
+    "title": "Jezero Crater — Perseverance",
+    "subtitle": "NASA · landed 2021 · active",
+    "description": "Perseverance's home: an ancient river delta where a river once ran into a lake. Rock laid down in still water can preserve signs of ancient life, which is why it was chosen. Carried Ingenuity, the first aircraft to fly on another planet, and is caching sealed rock samples for a possible future return to Earth.",
+    "location": { "lon": 77.58, "lat": 18.44 },
+    "icon": "rover",
+    "facts": [
+      { "label": "Mission", "value": "Mars 2020 / Perseverance" },
+      { "label": "Landed", "value": "18 Feb 2021" },
+      { "label": "Status", "value": "Active" },
+      { "label": "Feature", "value": "River delta + lakebed" },
+      { "label": "Elevation", "value": "approx -2600 m" }
+    ],
+    "tour": "Jezero Crater, where a river once ran into a lake. Perseverance is here now, caching rock that could hold signs of ancient life."
+  },
+  {
+    "id": "gale",
+    "title": "Gale Crater — Curiosity",
+    "subtitle": "NASA · landed 2012 · active",
+    "description": "Curiosity was lowered into Gale Crater by a rocket-powered sky crane in 2012. In 2013 it proved the crater once held a lake that microbes could have lived in. It has since climbed more than a kilometre up Mount Sharp, reading the layered history of Martian climate in the rock.",
+    "location": { "lon": 137.39, "lat": -4.83 },
+    "icon": "rover",
+    "facts": [
+      { "label": "Mission", "value": "Mars Science Laboratory" },
+      { "label": "Landed", "value": "6 Aug 2012" },
+      { "label": "Status", "value": "Active" },
+      { "label": "Feature", "value": "Mount Sharp (Aeolis Mons)" },
+      { "label": "Climbed", "value": "approx 1 km of strata" }
+    ],
+    "tour": "Gale Crater, climbed by Curiosity since 2012. It showed the crater once held a lake microbes could have lived in."
+  },
+  {
+    "id": "chryse-viking1",
+    "title": "Chryse Planitia — Viking 1",
+    "subtitle": "NASA · landed 1976 · historic",
+    "description": "Viking 1 set down in Chryse Planitia in July 1976, the first spacecraft to land on Mars and keep working. It ran experiments designed to catch life eating, breathing, or building itself from the air; the results are still debated. In 1984 NASA gave ownership of the lander, still on its plain, to the National Air and Space Museum.",
+    "location": { "lon": -48.22, "lat": 22.48 },
+    "icon": "flag",
+    "facts": [
+      { "label": "Mission", "value": "Viking 1" },
+      { "label": "Landed", "value": "20 Jul 1976" },
+      { "label": "Status", "value": "Silent since 1982" },
+      { "label": "First", "value": "First working Mars landing" }
+    ],
+    "tour": "Chryse Planitia, where Viking 1 made the first working Mars landing in 1976 and first asked the surface directly whether anything lives here."
+  },
+  {
+    "id": "arcadia-base",
+    "title": "Arcadia Planitia — Base Candidate",
+    "subtitle": "Proposed crewed base · northern plains",
+    "description": "Flat northern plains with shallow buried water ice and moderate elevation. A leading candidate for a crewed base: accessible ice for water and fuel, gentle terrain for landing and surface operations, and a latitude where solar power is workable.",
+    "location": { "lon": -170, "lat": 47 },
+    "icon": "habitat",
+    "facts": [
+      { "label": "Role", "value": "Candidate crewed base" },
+      { "label": "Terrain", "value": "Flat lowland plains" },
+      { "label": "Water ice", "value": "Shallow, buried" },
+      { "label": "Elevation", "value": "approx -3500 m" }
+    ],
+    "tour": "Arcadia Planitia, a leading candidate for the first crewed base: flat, low, and sitting on buried water ice for water and fuel."
+  },
+  {
+    "id": "north-pole",
+    "title": "Planum Boreum — Water Reserve",
+    "subtitle": "North polar ice cap · approx -120 degC",
+    "description": "The north polar ice cap holds vast surface water ice, but at extreme cold near -120 degrees Celsius. A strategic resource reserve rather than a home: survivable only with heavy insulation and abundant power, but the largest accessible water store on the planet.",
+    "location": { "lon": 0, "lat": 85 },
+    "icon": "snowflake",
+    "facts": [
+      { "label": "Feature", "value": "North polar ice cap" },
+      { "label": "Resource", "value": "Vast surface water ice" },
+      { "label": "Temp", "value": "approx -120 degC" },
+      { "label": "Role", "value": "Water reserve, not a home" }
+    ],
+    "tour": "Planum Boreum, the north polar cap: the planet's great water reserve, but brutally cold and only reachable with heavy power."
+  },
+  {
+    "id": "valles-marineris",
+    "title": "Valles Marineris — Hazard Zone",
+    "subtitle": "Canyon system · 4000+ km long",
+    "description": "A canyon system over 4000 km long and up to 7 km deep, dwarfing anything on Earth. Spectacular, but a high-slope hazard with steep, unstable walls. A landmark to navigate by and explore with caution, not a place to land.",
+    "location": { "lon": -70, "lat": -14 },
+    "icon": "warning",
+    "facts": [
+      { "label": "Feature", "value": "Largest canyon system" },
+      { "label": "Length", "value": "approx 4000 km" },
+      { "label": "Depth", "value": "up to 7 km" },
+      { "label": "Hazard", "value": "Steep, unstable slopes" }
+    ],
+    "tour": "Valles Marineris, a canyon four thousand kilometres long. A stunning landmark, and a steep-walled hazard to approach with care."
+  },
+  {
+    "id": "hellas",
+    "title": "Hellas Planitia — Dust Storm Cradle",
+    "subtitle": "Impact basin · deepest point on Mars",
+    "description": "The deepest basin on Mars and a frequent birthplace of planet-encircling dust storms. Its low floor means relatively thick air (useful for landing and pressure), but seasonal storms born here can blot out the Sun for weeks and threaten solar power.",
+    "location": { "lon": 70, "lat": -42 },
+    "icon": "storm",
+    "facts": [
+      { "label": "Feature", "value": "Largest visible impact basin" },
+      { "label": "Depth", "value": "approx -8200 m (deepest)" },
+      { "label": "Air", "value": "Thickest at the surface" },
+      { "label": "Hazard", "value": "Global dust storms" }
+    ],
+    "tour": "Hellas Planitia, the deepest basin on Mars and a cradle of the dust storms that can wrap the whole planet and starve solar power."
+  },
+  {
+    "id": "olympus-mons",
+    "title": "Olympus Mons — Tallest Volcano",
+    "subtitle": "Shield volcano · approx 22 km high",
+    "description": "By NASA's measure the tallest volcano in the solar system, more than 22 km high and roughly the width of France. First seen as a dark spot poking through a global dust storm by Mariner 9 in 1971. A defining landmark of the Tharsis volcanic province.",
+    "location": { "lon": -133.8, "lat": 18.65 },
+    "icon": "warning",
+    "facts": [
+      { "label": "Type", "value": "Shield volcano" },
+      { "label": "Height", "value": "approx 22 km" },
+      { "label": "Width", "value": "approx 600 km" },
+      { "label": "Seen by", "value": "Mariner 9, 1971" }
+    ],
+    "tour": "Olympus Mons, the tallest volcano in the solar system: twenty-two kilometres high, first spotted poking above a planet-wide dust storm."
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "properties": { "name": "Valles Marineris walls", "severity": 2 },
+      "geometry": { "type": "Point", "coordinates": [-70, -14] } },
+    { "type": "Feature", "properties": { "name": "Olympus Mons scarp", "severity": 2 },
+      "geometry": { "type": "Point", "coordinates": [-134, 18] } },
+    { "type": "Feature", "properties": { "name": "Hellas basin rim", "severity": 1 },
+      "geometry": { "type": "Point", "coordinates": [70, -42] } }
+  ]
+}

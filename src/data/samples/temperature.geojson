@@ -1,0 +1,13 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "properties": { "name": "Equatorial daytime", "temperatureC": 20 },
+      "geometry": { "type": "Point", "coordinates": [0, 0] } },
+    { "type": "Feature", "properties": { "name": "Mid-latitude", "temperatureC": -40 },
+      "geometry": { "type": "Point", "coordinates": [77, 18] } },
+    { "type": "Feature", "properties": { "name": "North polar", "temperatureC": -120 },
+      "geometry": { "type": "Point", "coordinates": [0, 85] } },
+    { "type": "Feature", "properties": { "name": "South polar", "temperatureC": -125 },
+      "geometry": { "type": "Point", "coordinates": [0, -85] } }
+  ]
+}

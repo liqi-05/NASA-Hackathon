@@ -1,0 +1,13 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "properties": { "name": "Jezero Crater (Perseverance)", "note": "Delta deposits; landing heritage" },
+      "geometry": { "type": "Point", "coordinates": [77.58, 18.44] } },
+    { "type": "Feature", "properties": { "name": "Gale Crater (Curiosity)", "note": "Layered mound, Mount Sharp" },
+      "geometry": { "type": "Point", "coordinates": [137.44, -4.59] } },
+    { "type": "Feature", "properties": { "name": "Arcadia Planitia", "note": "Shallow ice, flat terrain — candidate base" },
+      "geometry": { "type": "Point", "coordinates": [-170, 47] } },
+    { "type": "Feature", "properties": { "name": "Deuteronilus Mensae", "note": "Mid-latitude ice, moderate elevation" },
+      "geometry": { "type": "Point", "coordinates": [23, 43.9] } }
+  ]
+}

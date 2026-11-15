@@ -4,5 +4,5 @@ dist/
 .env.local
 *.log
 .DS_Store
-# large/generated datasets (bundled samples under src/data/samples are kept)
-data/
+# large/generated datasets at the repo root (bundled src/data is committed)
+/data/

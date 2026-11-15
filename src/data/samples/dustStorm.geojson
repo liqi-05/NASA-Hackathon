@@ -1,0 +1,11 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "properties": { "name": "Hellas Planitia (storm genesis)", "severity": 2 },
+      "geometry": { "type": "Point", "coordinates": [70, -42] } },
+    { "type": "Feature", "properties": { "name": "Acidalia Planitia", "severity": 1 },
+      "geometry": { "type": "Point", "coordinates": [-25, 50] } },
+    { "type": "Feature", "properties": { "name": "Solis Planum", "severity": 1 },
+      "geometry": { "type": "Point", "coordinates": [-90, -26] } }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "properties": { "name": "Meridiani Planum", "hints": ["hematite", "iron oxide"] },
+      "geometry": { "type": "Point", "coordinates": [-0.5, -1.9] } },
+    { "type": "Feature", "properties": { "name": "Nili Fossae", "hints": ["clay minerals", "olivine", "carbonate"] },
+      "geometry": { "type": "Point", "coordinates": [77, 21] } },
+    { "type": "Feature", "properties": { "name": "Utopia Planitia", "hints": ["water ice", "regolith"] },
+      "geometry": { "type": "Point", "coordinates": [118, 46.7] } }
+  ]
+}
