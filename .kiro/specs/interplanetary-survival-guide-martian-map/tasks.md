@@ -14,6 +14,10 @@ The sequencing delivers a demoable slice as early as possible:
 
 Pure logic modules (config, source selection, visibility state, POI content, geodesy, hazard derivation, report assembly) are isolated from Cesium so Properties 1–13 can be property-tested without a WebGL/browser context.
 
+### Revision: UX realignment (tasks 14–17)
+
+Tasks 1–13 built the original essentials-first spec (on-globe layer overlays with toggles + click-anywhere report). Based on user feedback and reference viewers (NASA Mars Trek, SatFleet Live, Orbital Radar, azmth.space), tasks 14–17 realign the product: real NASA Mars Trek natural-color imagery + MOLA 3D terrain, Camera_Navigation fly-to transitions, and a clean "planet + clickable space-element markers" UX where selecting a marker opens a Site_Card (narrative + survival report). Survival datasets became report inputs rather than on-globe overlays, so the raw GeoJSON overlays and layer toggles are no longer in the shipped UI. The `Layer_Manager` module and its tests are retained (it still loads datasets with ground clamping and holds pure visibility state) but are no longer UX-wired. See the updated requirements.md and design.md.
+
 ## Tasks
 
 - [x] 1. Set up project scaffolding and shared types
@@ -226,9 +230,67 @@ Pure logic modules (config, source selection, visibility state, POI content, geo
   - [x] 13.2 Checkpoint — ensure all tests pass
     - Ensure all tests pass, ask the user if questions arise.
 
+- [x] 14. Realign globe to NASA Mars Trek (natural-color 3D Mars)
+  - [x] 14.1 Wire real Mars Trek imagery and MOLA terrain
+    - Load the NASA Mars Trek Viking colorized global mosaic as the natural-color basemap (built-in public default, env-overridable via `VITE_MARS_BASEMAP_URL`); do not blend the MOLA color-shade overlay (it tinted the surface pastel)
+    - Implement `src/globe/marsTerrain.ts`: a `CustomHeightmapTerrainProvider` that fetches NASA Mars Trek MOLA DEM tiles, decodes 8-bit luminance to metres, caches tiles, and returns flat heights on any tile failure
+    - Make `sampleElevation` return real heights from the live MOLA terrain
+    - _Requirements: 1.1, 1.2, 1.4, 1.5_
+
+  - [x] 14.2 Deep-space backdrop and natural-color tuning
+    - Add a procedural starfield skybox and a thin, dim sky-atmosphere limb halo
+    - Disable ground-atmosphere scattering, sun, and moon rendering so the natural Viking color reads true across the whole disc
+    - Add a "Loading Martian surface…" overlay that fades out once the globe is ready
+    - _Requirements: 1.1, 1.6, 1.7_
+
+  - [x] 14.3 Update globe smoke tests for Mars Trek imagery + MOLA terrain
+    - Assert init uses the configured/Viking imagery and applies a `CustomHeightmapTerrainProvider`; extend the Cesium mock for the new surface
+    - _Requirements: 1.1, 1.2_
+
+- [x] 15. Implement Camera_Navigation (fly-to + stability)
+  - [x] 15.1 Implement `flyTo`, `flyToSite`, and `flyToGround`
+    - `flyTo` frames a location from orbit; `flyToSite` flies in to a tilted, framed site view at a safe standoff altitude; `flyToGround` descends to a low, tilted near-surface oblique view
+    - Expose the Mars `ellipsoid` from the Globe_Renderer so callers place surface entities on Mars (not Earth) radii
+    - _Requirements: 3.1, 3.2, 3.3_
+
+  - [x] 15.2 Stabilize the camera so the globe never blanks or clips
+    - Enable collision detection, set a minimum-zoom standoff that keeps the camera above the terrain, turn off depth-test-against-terrain, and use a gentle vertical exaggeration — fixing the blank/flicker/clip-through glitch
+    - _Requirements: 1.3, 3.4_
+
+  - [x] 15.3 Write smoke tests for camera fly-to behaviors
+    - Assert `flyToSite` frames the location from a mid altitude with a downward tilt; `flyTo`/`flyToGround` behave per contract
+    - _Requirements: 3.2, 3.3_
+
+- [x] 16. Rework POI interaction to space-element markers + Site_Card
+  - [x] 16.1 Implement space-element marker icons
+    - Add `src/poi/markerIcons.ts`: `makeMarkerImage(icon, active)` returning a glassy teardrop SVG pin with a crisp vector space-element icon (habitat, rover, snowflake, warning, storm, satellite, flag) and an active (selected) variant
+    - Extend POI data with `icon` and `subtitle`; carry them through `PopupContent`
+    - _Requirements: 5.2, 6.2_
+
+  - [x] 16.2 Render markers clamped to the surface with selection highlight
+    - Render one marker per POI clamped to the terrain using the Mars ellipsoid, so markers sit on the surface and the planet occludes far-side markers (no floating ring); fix the earlier Earth-ellipsoid placement bug
+    - On select, swap the active marker art to the highlighted variant
+    - Pick a marker to select it; clicking empty space/surface dismisses the selection
+    - _Requirements: 5.1, 5.3, 5.4, 5.5, 5.6_
+
+  - [x] 16.3 Build the Sites_List + Site_Card UI shell
+    - Replace the layer-toggle panel with a Sites_List (icon + name + subtitle) whose rows select a POI
+    - Build the Site_Card that slides in on selection with the POI icon/title/subtitle/description and the Survival_Report; a close control clears the selection; hidden while nothing is selected
+    - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5_
+
+  - [x] 16.4 Scope the Survival_Report to POI selections
+    - On POI selection, fly in and compute the report for that POI's location; render it inside the Site_Card; keep last-write-wins replacement
+    - Use the Survival_Datasets as report inputs only (no raw on-globe overlays); retain Layer_Manager and its tests but do not wire it to the UI
+    - _Requirements: 4.1, 4.3, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6_
+
+- [x] 17. Final checkpoint — realigned UX verification
+  - [x] 17.1 Re-verify the full suite, typecheck, and build after realignment
+    - Ensure `vitest run`, `tsc --noEmit`, and `vite build` all pass; confirm the dev server starts clean
+    - _Requirements: 1.1, 3.2, 5.1, 6.1, 7.1_
+
 ## Notes
 
-- Tasks marked with `*` are optional. The additive layer groups (Hazards, Resources, Climate) and all test sub-tasks are optional, so the required-task set alone delivers a complete, demoable Essentials product (interactive Mars globe + elevation/water-ice/sites + POIs + click-anywhere report).
+- Tasks 1–13 delivered the original essentials-first product. Tasks 14–17 realign it to the current UX (NASA Mars Trek natural-color 3D globe + camera fly-to + clickable space-element POI markers + Site_Card with survival report); all of 14–17 are complete. Survival datasets are now report inputs, not on-globe overlays.
 - Property tests use Vitest + fast-check at ≥100 iterations, each tagged `Feature: interplanetary-survival-guide-martian-map, Property {number}: {property_text}`.
 - Property sub-tasks are placed next to the implementation they validate to catch errors early. Every property task references a specific property from the design and the requirements it checks.
 - Checkpoints provide incremental validation at the globe slice, the Essentials demo, and final wire-up.
@@ -247,7 +309,12 @@ Pure logic modules (config, source selection, visibility state, POI content, geo
     { "id": 5, "tasks": ["4.3", "6.2", "6.3", "6.4", "7.2", "7.3", "7.4", "8.2", "8.3", "8.4"] },
     { "id": 6, "tasks": ["6.5", "8.5", "8.6", "10.1", "11.1", "11.2"] },
     { "id": 7, "tasks": ["8.7", "8.8", "10.2", "11.3", "12.1", "12.2"] },
-    { "id": 8, "tasks": ["13.1"] }
+    { "id": 8, "tasks": ["13.1"] },
+    { "id": 9, "tasks": ["14.1"] },
+    { "id": 10, "tasks": ["14.2", "14.3", "15.1"] },
+    { "id": 11, "tasks": ["15.2", "15.3", "16.1"] },
+    { "id": 12, "tasks": ["16.2", "16.3", "16.4"] },
+    { "id": 13, "tasks": ["17.1"] }
   ]
 }
 ```

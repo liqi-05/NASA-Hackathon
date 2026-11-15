@@ -80,11 +80,25 @@ export interface LayerDef {
 
 // --- POIs ---
 
+/** A labelled quick-fact shown in the site card's stats grid. */
+export interface POIFact {
+  label: string;
+  value: string;
+}
+
 export interface POI {
   id: string;
   title: string;
   description: string;
   location: LonLat;
+  /** Space-element icon key shown as the clickable marker (see markerIcons). */
+  icon?: string;
+  /** Short context line, e.g. "NASA · 2021 · Jezero Crater". */
+  subtitle?: string;
+  /** Key quick-facts rendered as a compact stats grid in the site card. */
+  facts?: POIFact[];
+  /** One-line talking point for the guided tour. */
+  tour?: string;
 }
 
 // --- Survival report ---

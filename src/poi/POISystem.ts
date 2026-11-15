@@ -4,12 +4,19 @@ export interface Marker {
   poiId: string;
   location: LonLat;
   title: string;
+  /** Cute space-element glyph for the clickable marker. */
+  icon?: string;
 }
 
 export interface PopupContent {
   poiId: string;
   title: string;
   description: string;
+  subtitle?: string;
+  icon?: string;
+  location: LonLat;
+  facts?: import("../types").POIFact[];
+  tour?: string;
 }
 
 export interface POISystem {
@@ -42,11 +49,21 @@ export function createPOISystem(
       poiId: p.id,
       location: p.location,
       title: p.title,
+      icon: p.icon,
     }));
   }
 
   function renderPopup(poi: POI): PopupContent {
-    return { poiId: poi.id, title: poi.title, description: poi.description };
+    return {
+      poiId: poi.id,
+      title: poi.title,
+      description: poi.description,
+      subtitle: poi.subtitle,
+      icon: poi.icon,
+      location: poi.location,
+      facts: poi.facts,
+      tour: poi.tour,
+    };
   }
 
   function select(poiId: string): void {

@@ -1,4 +1,10 @@
-import { Color, GeoJsonDataSource, Viewer } from "cesium";
+import {
+  Color,
+  ConstantProperty,
+  GeoJsonDataSource,
+  HeightReference,
+  Viewer,
+} from "cesium";
 import type { FeatureCollection, LayerDef, LayerGroup } from "../types";
 import type { DataProvider } from "../data/DataProvider";
 
@@ -65,7 +71,18 @@ export function createLayerManager(
       markerColor: color,
       stroke: color,
       fill: color.withAlpha(0.35),
+      // Pin features to the terrain surface so they don't float above the
+      // (vertically-exaggerated) relief in a detached ring.
+      clampToGround: true,
     });
+    // Enforce ground clamping on every point/billboard/label marker. clampToGround
+    // covers polylines/polygons; point graphics need heightReference set too.
+    const clamp = new ConstantProperty(HeightReference.CLAMP_TO_GROUND);
+    for (const entity of ds.entities.values) {
+      if (entity.billboard) entity.billboard.heightReference = clamp;
+      if (entity.point) entity.point.heightReference = clamp;
+      if (entity.label) entity.label.heightReference = clamp;
+    }
     ds.show = visibility.get(layerId) ?? false;
     await viewer.dataSources.add(ds);
     loaded.set(layerId, ds);

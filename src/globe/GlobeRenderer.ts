@@ -1,11 +1,14 @@
 import {
+  BoundingSphere,
   Cartesian2,
   Cartesian3,
   Cartographic,
   Color,
+  EasingFunction,
   EllipsoidTerrainProvider,
   Ellipsoid,
   Globe,
+  HeadingPitchRange,
   Ion,
   Math as CesiumMath,
   ScreenSpaceEventHandler,
@@ -18,9 +21,33 @@ import {
 } from "cesium";
 import type { AppConfig, LonLat } from "../types";
 import type { DataProvider } from "../data/DataProvider";
+import { createMarsTerrainProvider, MOLA_DEM_URL } from "./marsTerrain";
 
 // Mars IAU radii (metres): equatorial a, polar b.
 const MARS_ELLIPSOID = new Ellipsoid(3396190.0, 3396190.0, 3376200.0);
+
+// --- Public-domain NASA Mars Trek basemaps (no token required) ---
+// Used as built-in defaults when no remote imagery URL is configured, so the
+// globe shows real Martian terrain out of the box. Standard WMTS {z}/{y}/{x}.
+const TREK = "https://trek.nasa.gov/tiles/Mars/EQ";
+// Viking colourized global mosaic (232 m) — the natural reddish-brown Mars
+// surface (same source SatFleet Live uses). This is the only basemap layer so
+// the planet keeps its true colour instead of a pastel relief tint.
+const VIKING_COLOR_URL = `${TREK}/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/{z}/{y}/{x}.jpg`;
+
+// Vertical exaggeration makes Mars' relief read clearly in oblique views,
+// matching the dramatic topography feel of Google Earth.
+const TERRAIN_EXAGGERATION = 1.4;
+
+// Oblique near-surface framing used by flyToGround (Google-Earth-style).
+const GROUND_ALTITUDE_M = 2500;
+const GROUND_PITCH = CesiumMath.toRadians(-18);
+const GROUND_RANGE_M = 9000;
+
+// Close zoom altitude when a POI is selected (Orbital-Radar-style), high enough
+// to stay above the camera min-zoom standoff but low enough to fill the frame
+// with the site and its surrounding terrain.
+const SITE_ALTITUDE_M = 70_000;
 
 // 1x1 rust-coloured PNG, used as the ultimate imagery fallback. PNG (not SVG)
 // so the browser always decodes it as a texture.
@@ -38,7 +65,13 @@ function makeStarfieldDataUrl(size = 1024): string {
   const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = size;
-  const ctx = canvas.getContext("2d");
+  let ctx: CanvasRenderingContext2D | null = null;
+  try {
+    ctx = canvas.getContext("2d");
+  } catch {
+    // Non-browser / jsdom without canvas support: skip the starfield.
+    return "";
+  }
   if (!ctx) return "";
 
   // Base deep-space fill.
@@ -113,9 +146,16 @@ function buildStarfieldSkyBox(): SkyBox {
 export interface GlobeRenderer {
   init(config: AppConfig, dp: DataProvider): Promise<void>;
   sampleElevation(p: LonLat): Promise<number | undefined>;
+  /** Frame a location from orbit (top-down-ish, high altitude). */
   flyTo(p: LonLat): void;
+  /** Google-Earth-style descent to a tilted, near-surface oblique view. */
+  flyToGround(p: LonLat): void;
+  /** SatFleet-style: fly in to frame a surface site from a mid altitude. */
+  flyToSite(p: LonLat): void;
   onSurfaceClick(cb: (p: LonLat) => void): void;
   readonly viewer: Viewer;
+  /** The Mars ellipsoid, so callers can place surface entities correctly. */
+  readonly ellipsoid: Ellipsoid;
 }
 
 export function createGlobeRenderer(containerId: string): GlobeRenderer {
@@ -129,11 +169,9 @@ export function createGlobeRenderer(containerId: string): GlobeRenderer {
     // rather than mutating a private field after creation.
     const globe = new Globe(MARS_ELLIPSOID);
     globe.baseColor = Color.fromCssColorString("#b5651d");
-    // A soft ground atmosphere gives Mars the hazy limb seen in the NASA /
-    // Google Earth references; tuned warm so it reads as a thin CO2 haze.
-    globe.showGroundAtmosphere = true;
-    globe.atmosphereBrightnessShift = 0.1;
-    globe.atmosphereHueShift = 0.02;
+    // No ground-atmosphere scattering: it washed the surface to a pale pink.
+    // We want the natural Viking rust colour to read true, like the references.
+    globe.showGroundAtmosphere = false;
 
     viewer = new Viewer(containerId, {
       globe,
@@ -158,46 +196,102 @@ export function createGlobeRenderer(containerId: string): GlobeRenderer {
     // immersive black-space feel of the reference viewers.
     const scene = viewer.scene;
     scene.backgroundColor = Color.fromCssColorString("#05060a");
+    // Thin, dim limb halo only — not enough to tint the surface.
     scene.skyAtmosphere.show = true;
-    scene.skyAtmosphere.brightnessShift = -0.35;
-    scene.skyAtmosphere.hueShift = 0.02;
+    scene.skyAtmosphere.brightnessShift = -0.6;
+    scene.skyAtmosphere.saturationShift = -0.3;
+    scene.skyAtmosphere.hueShift = 0.0;
     scene.skyBox = buildStarfieldSkyBox();
-    scene.sun && (scene.sun.show = false);
     scene.moon && (scene.moon.show = false);
     scene.fog.enabled = false;
-    // Even, poster-like illumination (no day/night terminator), matching the
-    // flat-lit look of the NASA model embed.
+    // Even, flat illumination so the natural Viking colour reads true across the
+    // whole disc (no day/night terminator). Relief still reads from the real 3D
+    // terrain geometry at oblique angles. This matches SatFleet's flat-lit look.
     scene.globe.enableLighting = false;
-    // Let the camera drift closer/farther for a cinematic range.
-    scene.screenSpaceCameraController.minimumZoomDistance = 500_000;
-    scene.screenSpaceCameraController.maximumZoomDistance = 60_000_000;
+    scene.globe.dynamicAtmosphereLighting = false;
+    scene.sun && (scene.sun.show = false);
+    // Render real relief with a gentle vertical exaggeration so oblique views
+    // read as 3D. A modest value avoids z-fighting/spikes on the coarse 8-bit
+    // global DEM that caused the globe to flicker and blank out.
+    scene.verticalExaggeration = TERRAIN_EXAGGERATION;
+    // Standard terrain detail. Aggressive SSE + depth-test-against-terrain on a
+    // custom heightmap provider is a known cause of blank/flickering tiles, so
+    // keep SSE relaxed and leave depth testing off (markers already clamp).
+    scene.globe.maximumScreenSpaceError = 2;
+    scene.globe.depthTestAgainstTerrain = false;
 
-    // --- Imagery (remote preferred, PNG fallback) ---
+    // --- Camera navigation ---
+    // Orbit/tilt freely, but never let the camera enter the (exaggerated)
+    // terrain — a too-small minimum zoom let the view pop below the surface and
+    // blank out. Keep a safe standoff so Mars always stays in frame.
+    const ctrl = scene.screenSpaceCameraController;
+    ctrl.enableCollisionDetection = true; // don't sink through terrain
+    ctrl.enableTilt = true;
+    ctrl.minimumZoomDistance = 12_000; // ~12 km standoff: close zoom without clipping
+    ctrl.maximumZoomDistance = 40_000_000;
+
+    // --- Imagery ---
+    // If a remote basemap is explicitly configured, honour it. Otherwise use
+    // the built-in public-domain NASA Mars Trek basemaps: the Viking colour
+    // mosaic as the "satellite" base, with MOLA colour-shaded relief overlaid
+    // at reduced opacity to accentuate craters and canyons.
     const imagery = dp.resolveImagerySource();
-    if (imagery.kind === "remote") {
-      try {
+    let imageryOk = false;
+    try {
+      if (imagery.kind === "remote") {
         viewer.imageryLayers.addImageryProvider(
           new UrlTemplateImageryProvider({ url: imagery.url }),
         );
-      } catch (err) {
-        console.warn(`[Globe] remote imagery failed (${String(err)}); fallback.`);
-        await addFallbackImagery();
+        imageryOk = true;
+      } else {
+        // Natural-colour Viking mosaic only. Relief/shadow comes from the real
+        // MOLA terrain geometry + lighting, so the surface stays true rust.
+        viewer.imageryLayers.addImageryProvider(
+          new UrlTemplateImageryProvider({
+            url: VIKING_COLOR_URL,
+            maximumLevel: 7,
+            credit: "NASA/USGS Mars Trek — Viking Colorized Global Mosaic",
+          }),
+        );
+        imageryOk = true;
       }
-    } else {
-      await addFallbackImagery();
+    } catch (err) {
+      console.warn(`[Globe] imagery setup failed (${String(err)}); fallback.`);
     }
+    if (!imageryOk) await addFallbackImagery();
 
     // --- Terrain ---
-    // Real MOLA terrain is an extension point; we render a smooth Mars ellipsoid
-    // so the globe is always interactive. sampleElevation returns undefined ->
-    // the report shows elevation as "data unavailable".
-    viewer.scene.terrainProvider = new EllipsoidTerrainProvider({
-      ellipsoid: MARS_ELLIPSOID,
-    });
-    hasRealTerrain = false;
+    // Real MOLA relief from NASA Mars Trek. If it cannot be built for any
+    // reason, fall back to a smooth ellipsoid so the globe stays interactive.
+    const terrainSpec = dp.resolveTerrainSource();
+    const demUrl =
+      terrainSpec.kind === "remote" ? terrainSpec.url : MOLA_DEM_URL;
+    try {
+      viewer.scene.terrainProvider = createMarsTerrainProvider({
+        ellipsoid: MARS_ELLIPSOID,
+        urlTemplate: demUrl,
+        verticalExaggeration: 1, // scene.verticalExaggeration handles the look
+      });
+      hasRealTerrain = true;
+    } catch (err) {
+      console.warn(`[Globe] MOLA terrain failed (${String(err)}); smooth globe.`);
+      viewer.scene.terrainProvider = new EllipsoidTerrainProvider({
+        ellipsoid: MARS_ELLIPSOID,
+      });
+      hasRealTerrain = false;
+    }
 
-    // Frame the planet.
-    viewer.camera.flyHome(0);
+    // Opening framing: a 3/4 oblique of the planet centred on the dramatic
+    // Valles Marineris / Tharsis hemisphere, so it reads as a 3D globe (not a
+    // flat disc) the moment it loads — like the reference viewers.
+    viewer.camera.setView({
+      destination: Cartesian3.fromDegrees(-60, 10, 14_000_000, MARS_ELLIPSOID),
+      orientation: {
+        heading: CesiumMath.toRadians(0),
+        pitch: CesiumMath.toRadians(-75),
+        roll: 0,
+      },
+    });
   }
 
   async function addFallbackImagery(): Promise<void> {
@@ -220,7 +314,8 @@ export function createGlobeRenderer(containerId: string): GlobeRenderer {
         viewer.scene.terrainProvider,
         [carto],
       );
-      return sampled?.height;
+      const h = sampled?.height;
+      return typeof h === "number" && Number.isFinite(h) ? h : undefined;
     } catch {
       return undefined;
     }
@@ -230,6 +325,54 @@ export function createGlobeRenderer(containerId: string): GlobeRenderer {
     viewer.camera.flyTo({
       destination: Cartesian3.fromDegrees(p.lon, p.lat, 1_200_000, MARS_ELLIPSOID),
       duration: 1.5,
+    });
+  }
+
+  /**
+   * Google-Earth-style descent: fly down to a low, tilted vantage point just
+   * above the surface and look across the landscape, so relief is obvious.
+   * Lands at the sampled terrain height when available so the camera sits a
+   * consistent altitude above the ground rather than below a mountain.
+   */
+  function flyToGround(p: LonLat): void {
+    void (async () => {
+      const groundH = (await sampleElevation(p)) ?? 0;
+      const target = Cartesian3.fromDegrees(
+        p.lon,
+        p.lat,
+        groundH * TERRAIN_EXAGGERATION + GROUND_ALTITUDE_M,
+        MARS_ELLIPSOID,
+      );
+      // Orbit the target with a shallow pitch and a short range for an oblique,
+      // near-surface framing (looking toward the horizon).
+      viewer.camera.flyToBoundingSphere(
+        new BoundingSphere(target, GROUND_RANGE_M),
+        {
+          offset: new HeadingPitchRange(0, GROUND_PITCH, GROUND_RANGE_M),
+          duration: 2.6,
+        },
+      );
+    })();
+  }
+
+  /**
+   * SatFleet-style site approach: fly in to frame a surface location from a
+   * mid altitude with a gentle tilt, so the site fills the view (like zooming
+   * to a rover's crater) without going fully to the deck.
+   */
+  function flyToSite(p: LonLat): void {
+    // Orbital-Radar-style zoom: dive in close so the site fills the frame and
+    // surface detail (craters, canyons) is visible, with a steep but not fully
+    // top-down tilt. Altitude stays safely above the camera min-zoom standoff.
+    viewer.camera.flyTo({
+      destination: Cartesian3.fromDegrees(p.lon, p.lat, SITE_ALTITUDE_M, MARS_ELLIPSOID),
+      orientation: {
+        heading: 0,
+        pitch: CesiumMath.toRadians(-65),
+        roll: 0,
+      },
+      duration: 2.6,
+      easingFunction: EasingFunction.QUADRATIC_IN_OUT,
     });
   }
 
@@ -256,9 +399,14 @@ export function createGlobeRenderer(containerId: string): GlobeRenderer {
     init,
     sampleElevation,
     flyTo,
+    flyToGround,
+    flyToSite,
     onSurfaceClick,
     get viewer() {
       return viewer;
+    },
+    get ellipsoid() {
+      return MARS_ELLIPSOID;
     },
   };
 }

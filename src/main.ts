@@ -1,11 +1,18 @@
-import { Cartesian2, Cartesian3, Color, NearFarScalar } from "cesium";
+import {
+  Cartesian2,
+  Cartesian3,
+  Color,
+  HeightReference,
+  NearFarScalar,
+  VerticalOrigin,
+} from "cesium";
 import { loadConfig } from "./config/loadConfig";
 import { createDataProvider } from "./data/DataProvider";
 import { createGlobeRenderer } from "./globe/GlobeRenderer";
-import { createLayerManager, DEFAULT_LAYERS } from "./layers/LayerManager";
 import { createPOISystem } from "./poi/POISystem";
 import { createReportController } from "./report/SurvivalReport";
 import { mountShell } from "./ui/shell";
+import { makeMarkerImage } from "./poi/markerIcons";
 import type { FeatureCollection, LonLat, POI } from "./types";
 import poisJson from "./data/pois.json";
 
@@ -16,61 +23,19 @@ async function boot(): Promise<void> {
   );
   for (const w of config.warnings) console.warn(`[config] ${w}`);
 
-  // 2. Data provider (remote-preferred, fallback-everywhere).
+  // 2. Data provider (remote-preferred, fallback-everywhere). Used for the
+  //    per-site survival report — not for cluttering the globe with raw layers.
   const dp = createDataProvider(config);
 
-  // 3. Globe.
+  // 3. Globe (NASA Mars Trek imagery + real MOLA terrain).
   const globe = createGlobeRenderer("cesiumContainer");
   await globe.init(config, dp);
 
-  // 4. Layers: register all, load + show essentials now.
-  const lm = createLayerManager(dp, globe.viewer);
-  lm.register(DEFAULT_LAYERS);
-  for (const d of lm.byGroup("essentials")) await lm.load(d.id);
-
-  // 5. POIs (guided narrative). Markers added to the globe.
+  // 4. Points of interest — the only interactive elements on the globe.
   const pois = poisJson as POI[];
   const appRoot = document.getElementById("app")!;
 
-  const poiSystem = createPOISystem(pois, {
-    onFrame: (loc: LonLat) => globe.flyTo(loc),
-    onOpen: (content) => ui.showPopup(content),
-    onClose: () => ui.hidePopup(),
-  });
-
-  // 6. UI shell (toggles + report panel + popup).
-  const ui = mountShell(appRoot, lm, poiSystem);
-
-  // Render POI markers and make them clickable. Soft glowing dots with a
-  // halo ring and a clean translucent label that scales back on distance.
-  const markerColor = Color.fromCssColorString("#ff8a4c");
-  for (const marker of poiSystem.buildMarkers(pois)) {
-    const entity = globe.viewer.entities.add({
-      id: `poi-${marker.poiId}`,
-      position: Cartesian3.fromDegrees(marker.location.lon, marker.location.lat),
-      point: {
-        pixelSize: 9,
-        color: markerColor,
-        outlineColor: Color.WHITE.withAlpha(0.9),
-        outlineWidth: 1.5,
-      },
-      label: {
-        text: marker.title,
-        font: "600 12px 'Inter', system-ui, sans-serif",
-        fillColor: Color.fromCssColorString("#eef0f6"),
-        pixelOffset: new Cartesian2(0, -16),
-        showBackground: true,
-        backgroundColor: Color.fromCssColorString("#0e1018").withAlpha(0.72),
-        backgroundPadding: new Cartesian2(8, 5),
-        scaleByDistance: new NearFarScalar(1.5e6, 1.0, 1.2e7, 0.55),
-        translucencyByDistance: new NearFarScalar(8e6, 1.0, 2.0e7, 0.0),
-        disableDepthTestDistance: Number.POSITIVE_INFINITY,
-      },
-    });
-    (entity as unknown as { _poiId: string })._poiId = marker.poiId;
-  }
-
-  // 7. Survival report: gather datasets, wire click handler (last-write-wins).
+  // Datasets backing the survival report (loaded once, kept off the globe).
   const [waterIce, slopes, dustStorm, extremeCold, resources, temperature] =
     await Promise.all([
       dp.getLayerData("waterIce"),
@@ -80,7 +45,6 @@ async function boot(): Promise<void> {
       dp.getLayerData("resources"),
       dp.getLayerData("temperature"),
     ]);
-
   const datasets = {
     waterIce,
     slopes,
@@ -90,21 +54,103 @@ async function boot(): Promise<void> {
     temperature,
   } satisfies Record<string, FeatureCollection>;
 
-  const handleClick = createReportController(
+  const runReport = createReportController(
     datasets,
     (p) => globe.sampleElevation(p),
     (view) => ui.renderReport(view),
   );
-  // POI marker picks open the guided-narrative popup; empty-space clicks run the report.
+
+  // Selecting a site: fly in (SatFleet-style), show its story card + report,
+  // and highlight its marker.
+  const poiSystem = createPOISystem(pois, {
+    onFrame: (loc: LonLat) => {
+      globe.flyToSite(loc);
+      void runReport(loc);
+    },
+    onOpen: (content) => {
+      ui.showSite(content);
+      highlightMarker(content.poiId);
+    },
+    onClose: () => {
+      ui.hideSite();
+      highlightMarker(undefined);
+    },
+  });
+
+  // 5. UI shell: sites list + info/report card (no raw layer toggles).
+  const ui = mountShell(appRoot, pois, poiSystem);
+
+  // 6. Render each POI as a clean, clickable space-element marker clamped to
+  //    the surface. The planet occludes far-side markers (no floating ring).
+  const markerEntities = new Map<string, ReturnType<typeof globe.viewer.entities.add>>();
+  for (const marker of poiSystem.buildMarkers(pois)) {
+    const entity = globe.viewer.entities.add({
+      id: `poi-${marker.poiId}`,
+      position: Cartesian3.fromDegrees(
+        marker.location.lon,
+        marker.location.lat,
+        0,
+        globe.ellipsoid,
+      ),
+      billboard: {
+        image: makeMarkerImage(marker.icon ?? "flag", false),
+        width: 48,
+        height: 62,
+        verticalOrigin: VerticalOrigin.BOTTOM,
+        heightReference: HeightReference.CLAMP_TO_GROUND,
+        scaleByDistance: new NearFarScalar(1.5e6, 1.1, 3.0e7, 0.55),
+      },
+      label: {
+        text: marker.title.split(" — ")[0],
+        font: "600 12px 'Inter', system-ui, sans-serif",
+        fillColor: Color.fromCssColorString("#eef0f6"),
+        pixelOffset: new Cartesian2(0, 8),
+        verticalOrigin: VerticalOrigin.TOP,
+        heightReference: HeightReference.CLAMP_TO_GROUND,
+        showBackground: true,
+        backgroundColor: Color.fromCssColorString("#0e1018").withAlpha(0.72),
+        backgroundPadding: new Cartesian2(8, 5),
+        scaleByDistance: new NearFarScalar(2e6, 1.0, 1.2e7, 0.0),
+        translucencyByDistance: new NearFarScalar(8e6, 1.0, 1.6e7, 0.0),
+      },
+    });
+    (entity as unknown as { _poiId: string })._poiId = marker.poiId;
+    markerEntities.set(marker.poiId, entity);
+  }
+
+  /** Swap marker art so the selected site reads as active (larger, brighter). */
+  function highlightMarker(activeId: string | undefined): void {
+    for (const [id, entity] of markerEntities) {
+      const active = id === activeId;
+      const icon = pois.find((p) => p.id === id)?.icon ?? "flag";
+      const bb = (entity as { billboard?: Record<string, unknown> }).billboard;
+      if (!bb) continue;
+      bb.image = makeMarkerImage(icon, active);
+      bb.width = active ? 60 : 48;
+      bb.height = active ? 78 : 62;
+    }
+  }
+
+  // 7. Click handling: pick a marker -> select it. Clicks on empty space or
+  //    the planet surface dismiss the current selection (clean, like SatFleet).
   const { ScreenSpaceEventHandler, ScreenSpaceEventType } = await import("cesium");
   const picker = new ScreenSpaceEventHandler(globe.viewer.scene.canvas);
   picker.setInputAction((movement: { position: { x: number; y: number } }) => {
     const picked = globe.viewer.scene.pick(movement.position as unknown as never);
     const id = (picked?.id as { _poiId?: string } | undefined)?._poiId;
-    if (id) poiSystem.select(id);
+    if (id) {
+      poiSystem.select(id);
+    } else {
+      poiSystem.dismiss();
+    }
   }, ScreenSpaceEventType.LEFT_CLICK);
 
-  globe.onSurfaceClick((p) => void handleClick(p));
+  // Reveal the globe: fade out the "Loading Martian surface…" overlay.
+  const loading = document.getElementById("isg-loading");
+  if (loading) {
+    loading.classList.add("hide");
+    setTimeout(() => loading.remove(), 700);
+  }
 
   console.info("Martian Map ready.");
 }
