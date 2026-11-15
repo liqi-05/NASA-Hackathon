@@ -75,6 +75,11 @@ async function boot(): Promise<void> {
       ui.hideSite();
       highlightMarker(undefined);
     },
+    onDismiss: () => {
+      // Closing a site (× button, click-away, or tour exit): fly back out to
+      // the original orbital overview.
+      globe.flyHome();
+    },
   });
 
   // 5. UI shell: sites list + info/report card (no raw layer toggles).
@@ -86,18 +91,23 @@ async function boot(): Promise<void> {
   for (const marker of poiSystem.buildMarkers(pois)) {
     const entity = globe.viewer.entities.add({
       id: `poi-${marker.poiId}`,
+      // Anchored just above the surface at the site's lon/lat so the pin's tip
+      // points at its exact spot on the globe.
       position: Cartesian3.fromDegrees(
         marker.location.lon,
         marker.location.lat,
-        0,
+        1000,
         globe.ellipsoid,
       ),
       billboard: {
         image: makeMarkerImage(marker.icon ?? "flag", false),
         width: 48,
-        height: 62,
+        height: 56,
         verticalOrigin: VerticalOrigin.BOTTOM,
-        heightReference: HeightReference.CLAMP_TO_GROUND,
+        heightReference: HeightReference.NONE,
+        // Always draw the pin on top of the globe so it is never swallowed by
+        // the surface (Orbital-Radar style: markers stay visible on the planet).
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
         scaleByDistance: new NearFarScalar(1.5e6, 1.1, 3.0e7, 0.55),
       },
       label: {
@@ -106,7 +116,8 @@ async function boot(): Promise<void> {
         fillColor: Color.fromCssColorString("#eef0f6"),
         pixelOffset: new Cartesian2(0, 8),
         verticalOrigin: VerticalOrigin.TOP,
-        heightReference: HeightReference.CLAMP_TO_GROUND,
+        heightReference: HeightReference.NONE,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
         showBackground: true,
         backgroundColor: Color.fromCssColorString("#0e1018").withAlpha(0.72),
         backgroundPadding: new Cartesian2(8, 5),
@@ -127,9 +138,34 @@ async function boot(): Promise<void> {
       if (!bb) continue;
       bb.image = makeMarkerImage(icon, active);
       bb.width = active ? 60 : 48;
-      bb.height = active ? 78 : 62;
+      bb.height = active ? 70 : 56;
     }
   }
+
+  // Hide markers on the far side of the planet each frame. Billboards draw on
+  // top of the globe (so near-side pins are never swallowed by the surface),
+  // so we cull the ones facing away from the camera using the ellipsoid horizon
+  // — the result reads as pins stuck to the visible face of Mars.
+  const markerPositions = new Map<string, Cartesian3>();
+  for (const marker of poiSystem.buildMarkers(pois)) {
+    markerPositions.set(
+      marker.poiId,
+      Cartesian3.fromDegrees(marker.location.lon, marker.location.lat, 0, globe.ellipsoid),
+    );
+  }
+  globe.viewer.scene.preRender.addEventListener(() => {
+    const cam = globe.viewer.scene.camera.positionWC;
+    for (const [id, entity] of markerEntities) {
+      const p = markerPositions.get(id);
+      if (!p) continue;
+      // Visible when the camera is above the point's tangent plane, i.e. the
+      // vector from the point to the camera points the same way as the point's
+      // outward surface normal: (cam - p) · p >= 0. This hides the far side.
+      const dot =
+        (cam.x - p.x) * p.x + (cam.y - p.y) * p.y + (cam.z - p.z) * p.z;
+      (entity as { show?: boolean }).show = dot >= 0;
+    }
+  });
 
   // 7. Click handling: pick a marker -> select it. Clicks on empty space or
   //    the planet surface dismiss the current selection (clean, like SatFleet).

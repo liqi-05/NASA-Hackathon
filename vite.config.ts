@@ -17,7 +17,11 @@ function geojson(): Plugin {
   };
 }
 
+// Base path: "/" for local/dev, or "/<repo>/" on GitHub Pages via VITE_BASE.
+const base = process.env.VITE_BASE ?? "/";
+
 export default defineConfig({
+  base,
   plugins: [geojson(), cesium()],
   server: { port: 5173, open: true },
 });

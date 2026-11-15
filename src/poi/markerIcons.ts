@@ -46,7 +46,10 @@ export function makeMarkerImage(icon: string, active = false): string {
   const ringW = active ? 3 : 2.2;
   const ringO = active ? 1 : 0.8;
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="124" viewBox="0 0 96 124">
+  // The teardrop tip sits at the exact bottom of the viewBox (y = 112) so a
+  // billboard with verticalOrigin BOTTOM anchors the tip precisely on the
+  // location — no empty padding below the tip to push the pin off its point.
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="112" viewBox="0 0 96 112">
   <defs>
     <radialGradient id="g" cx="50%" cy="38%" r="60%">
       <stop offset="0%" stop-color="${ring}" stop-opacity="${glowA}"/>
@@ -57,7 +60,7 @@ export function makeMarkerImage(icon: string, active = false): string {
       <stop offset="100%" stop-color="#0f1118"/>
     </linearGradient>
   </defs>
-  <rect width="96" height="124" fill="url(#g)"/>
+  <rect width="96" height="112" fill="url(#g)"/>
   <path d="M34 66 Q48 112 62 66 Z" fill="#141822" opacity="0.95"/>
   <circle cx="48" cy="46" r="36" fill="url(#d)" stroke="rgba(255,255,255,0.28)" stroke-width="3"/>
   <circle cx="48" cy="46" r="31.5" fill="none" stroke="${ring}" stroke-opacity="${ringO}" stroke-width="${ringW}"/>

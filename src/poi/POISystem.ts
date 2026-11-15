@@ -37,7 +37,10 @@ export function createPOISystem(
   pois: POI[],
   hooks: {
     onOpen?: (content: PopupContent) => void;
+    /** Fired whenever the current popup is closed (switching sites or dismissing). */
     onClose?: () => void;
+    /** Fired only when the selection is fully dismissed (not when switching sites). */
+    onDismiss?: () => void;
     onFrame?: (location: LonLat) => void;
   } = {},
 ): POISystem {
@@ -82,6 +85,7 @@ export function createPOISystem(
     if (openId !== undefined) {
       openId = undefined;
       hooks.onClose?.();
+      hooks.onDismiss?.();
     }
   }
 

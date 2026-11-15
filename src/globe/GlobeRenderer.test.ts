@@ -262,11 +262,12 @@ describe("Feature: interplanetary-survival-guide-martian-map, Globe_Renderer ini
       (viewerSpy.imageryProvidersAdded[0] as { options: { url: string } }).options.url,
     ).toBe("https://mars/{z}/{x}/{y}.png");
 
-    // Requirement 1.2: a real MOLA heightmap terrain provider is applied, giving
-    // the globe genuine relief for Google-Earth-style oblique views.
+    // Requirement 1.2: a terrain provider is applied. A smooth Mars ellipsoid
+    // surface so surface markers anchor exactly on the globe; visual relief
+    // comes from the shaded Viking colour mosaic.
     expect(viewerSpy.terrainProvider).toBeDefined();
     expect((viewerSpy.terrainProvider as { __type: string }).__type).toBe(
-      "CustomHeightmapTerrainProvider",
+      "EllipsoidTerrainProvider",
     );
   });
 
@@ -289,9 +290,9 @@ describe("Feature: interplanetary-survival-guide-martian-map, Globe_Renderer ini
       (viewerSpy.imageryProvidersAdded[0] as { options: { url: string } }).options.url,
     ).toContain("Viking");
 
-    // Real MOLA terrain is applied so the globe is 3D.
+    // A smooth Mars ellipsoid surface is applied (markers anchor on it).
     expect((viewerSpy.terrainProvider as { __type: string }).__type).toBe(
-      "CustomHeightmapTerrainProvider",
+      "EllipsoidTerrainProvider",
     );
   });
 });
@@ -368,5 +369,19 @@ describe("Feature: interplanetary-survival-guide-martian-map, Globe_Renderer cam
     const offset = opts.offset as { pitch: number; range: number };
     expect(offset.pitch).toBeLessThan(0);
     expect(offset.range).toBeGreaterThan(0);
+  });
+
+  it("flyHome flies back out to the orbital overview altitude", async () => {
+    const dp = makeDataProvider({ kind: "remote", url: "https://mars/{z}/{x}/{y}.png" });
+    const globe = createGlobeRenderer("cesiumContainer");
+    await globe.init(makeConfig(), dp);
+    viewerSpy.flyToCalls = [];
+
+    globe.flyHome();
+
+    expect(viewerSpy.flyToCalls).toHaveLength(1);
+    const dest = viewerSpy.flyToCalls[0].destination as { height: number };
+    // Returns to a high orbital overview (far above any site zoom).
+    expect(dest.height).toBeGreaterThan(1_000_000);
   });
 });
