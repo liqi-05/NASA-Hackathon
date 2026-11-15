@@ -1,0 +1,835 @@
+{
+  "pbtResults": {
+    "3.2 Write property test for source resolution fallback": {
+      "status": "passed",
+      "lastRunTimestamp": 1794729371441
+    },
+    "2.3 Write property test for absent ion token tolerance": {
+      "status": "passed",
+      "lastRunTimestamp": 1794729372852
+    },
+    "6.2 Write property test for essentials default visibility": {
+      "status": "passed",
+      "lastRunTimestamp": 1794729550496
+    },
+    "8.3 Write property test for hazard rating validity and monotonicity": {
+      "status": "passed",
+      "lastRunTimestamp": 1794729672969
+    }
+  },
+  "executionHistory": {
+    "1.1 Initialize Vite + TypeScript project with CesiumJS": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727250281
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727260098
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727278114
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727392010
+      }
+    ],
+    "1.2 Define core shared TypeScript types and geodesy helpers": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727250361
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727397000
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727592619
+      }
+    ],
+    "1.4 Create `.env.example` and bundled sample datasets": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727250405
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727397878
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727593481
+      }
+    ],
+    "2.1 Implement pure `loadConfig(env)` → `AppConfig`": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727250440
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727598757
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727642857
+      }
+    ],
+    "3.1 Implement pure `resolveSource(spec, remoteAvailable)` and imagery/terrain resolvers": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727250483
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727599579
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727643814
+      }
+    ],
+    "3.3 Implement async `getLayerData(layerId)` with bounded-timeout fetch and fallback": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727250521
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727659991
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727750988
+      }
+    ],
+    "4.1 Implement Mars globe init with imagery + terrain and fallbacks": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727250548
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727756178
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727806798
+      }
+    ],
+    "4.2 Implement `sampleElevation`, `flyTo`, and `onSurfaceClick`": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727250596
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727807828
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727812858
+      }
+    ],
+    "5. Checkpoint — interactive Mars globe demoable": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727250631
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727862287
+      }
+    ],
+    "6.1 Implement Layer_Manager registry and pure visibility state": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727250660
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727868352
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728000983
+      }
+    ],
+    "6.4 Build UI shell with layer toggles and side panel container": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727250701
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728009608
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728144699
+      }
+    ],
+    "7.1 Implement marker building, popups, and selection": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727250735
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727956023
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728002199
+      }
+    ],
+    "8.1 Implement nearest-water-ice and hazard-rating derivation": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727250770
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727869766
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728003597
+      }
+    ],
+    "8.4 Implement pure `buildReport(input)` → `SurvivalReportView`": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727250804
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727870868
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728004573
+      }
+    ],
+    "8.6 Wire click handling, report assembly, and replacement semantics": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727250858
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728010450
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728145590
+      }
+    ],
+    "9. Checkpoint — Essentials demo complete (globe + essentials + POIs + report)": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727250917
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728152417
+      }
+    ],
+    "12.1 Write the data-sources and AI-tools disclosure documents": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727250973
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728153878
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728231567
+      }
+    ],
+    "12.2 Write the project summary, description, and demo script documents": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727251028
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728154958
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728232293
+      }
+    ],
+    "13.1 Wire all modules together in the app entry point": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727251083
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728237002
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728305347
+      }
+    ],
+    "13.2 Checkpoint — ensure all tests pass": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727251133
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728306336
+      },
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728349511
+      }
+    ],
+    "1. Set up project scaffolding and shared types": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727593520
+      }
+    ],
+    "2. Implement Config_Loader": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727642906
+      }
+    ],
+    "3. Implement Data_Provider selection and fetch/fallback logic": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727751030
+      }
+    ],
+    "4. Implement Globe_Renderer (first demoable slice)": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794727812906
+      }
+    ],
+    "7. Implement POI_System (guided narrative)": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728002232
+      }
+    ],
+    "6. Implement Layer_Manager and Essentials layers (must-have core)": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728144741
+      }
+    ],
+    "8. Implement Survival_Report (click-anywhere)": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728145637
+      }
+    ],
+    "12. Produce NASA Space Apps submission deliverables under `docs/`": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728232354
+      }
+    ],
+    "13. Final checkpoint — wire-up and full verification": [
+      {
+        "executionId": "e46e2231-66e4-47b3-af90-5a9cfcdf4040",
+        "chatSessionId": "sess_cfc87873-501d-4834-ac54-ff54921c74b8",
+        "timestamp": 1794728349570
+      }
+    ],
+    "1.3 Write property test for great-circle distance helper": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729191759
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729205035
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729258720
+      }
+    ],
+    "2.2 Write property test for environment-sourced config": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729191810
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729266299
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729390408
+      }
+    ],
+    "2.3 Write property test for absent ion token tolerance": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729191838
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729267627
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729391574
+      }
+    ],
+    "2.4 Write example tests for config warnings and `.env.example` coverage": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729191862
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729269024
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729393035
+      }
+    ],
+    "3.2 Write property test for source resolution fallback": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729191897
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729269794
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729393721
+      }
+    ],
+    "3.4 Write property test for unavailable-remote fallback resolution": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729191935
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729403767
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729477323
+      }
+    ],
+    "4.3 Write integration/smoke tests for globe init and camera focus": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729191966
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729481646
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729603475
+      }
+    ],
+    "6.2 Write property test for essentials default visibility": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729192007
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729483050
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729716464
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729722374
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729821447
+      }
+    ],
+    "6.3 Write property test for visibility reflecting the last toggle": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729192042
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729484449
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729606760
+      }
+    ],
+    "6.5 Write example test for the essentials layer registry contents": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729192075
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729723769
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729820049
+      }
+    ],
+    "7.2 Write property test for POI-to-marker bijection": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729192111
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729485409
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729605874
+      }
+    ],
+    "7.3 Write property test for popup content": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729192155
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729486430
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729604433
+      }
+    ],
+    "7.4 Write property test for single-open popup invariant": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729192183
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729611904
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729698822
+      }
+    ],
+    "8.2 Write property test for nearest water-ice": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729192209
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729613286
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729701102
+      }
+    ],
+    "8.3 Write property test for hazard rating validity and monotonicity": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729192242
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729614162
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729700266
+      }
+    ],
+    "8.5 Write property test for report assembly": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729192271
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729724720
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729822255
+      }
+    ],
+    "8.7 Write property test for report replacement": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729192312
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794730032785
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794730131652
+      }
+    ],
+    "8.8 Write example/edge-case tests for report inputs": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729192355
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794730033760
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794730130210
+      }
+    ],
+    "10.1 Register and render Hazards layers via Layer_Manager": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729192383
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729725752
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729819110
+      }
+    ],
+    "10.2 Write example test for the hazards layer registry contents": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729192411
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794730030429
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794730133050
+      }
+    ],
+    "11.1 Register and render Resources layer via Layer_Manager": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729192440
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729827555
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729892230
+      }
+    ],
+    "11.2 Register and render Climate temperature overlay via Layer_Manager": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729192466
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729896337
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794730021044
+      }
+    ],
+    "11.3 Write example test for resources/climate layer registry contents": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794729192496
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794730031833
+      },
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794730133716
+      }
+    ],
+    "10. Implement Hazards layers (additive)": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794730133117
+      }
+    ],
+    "11. Implement Resources and Climate layers (additive)": [
+      {
+        "executionId": "700df267-8575-405f-9252-fa4247b6f720",
+        "chatSessionId": "sess_cf5f45ab-4a7c-448f-91d9-e67ec56694ff",
+        "timestamp": 1794730133758
+      }
+    ]
+  }
+}

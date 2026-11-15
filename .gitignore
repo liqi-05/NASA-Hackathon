@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+# large/generated datasets (bundled samples under src/data/samples are kept)
+data/

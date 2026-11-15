@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interplanetary Survival Guide — Mars</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html, body { margin: 0; height: 100%; background: #04050a; color: #eef0f6;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+      #app { position: relative; height: 100vh; width: 100vw; overflow: hidden; }
+      #cesiumContainer { position: absolute; inset: 0; background:
+        radial-gradient(ellipse at 50% 40%, #0a0c14 0%, #04050a 70%); }
+      /* Fade the globe in once Cesium paints its first frame. */
+      #cesiumContainer canvas { animation: isg-globe-in .8s ease both; }
+      @keyframes isg-globe-in { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="cesiumContainer"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
