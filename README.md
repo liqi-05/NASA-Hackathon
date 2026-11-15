@@ -46,6 +46,18 @@ Pages on every push to `main`. To enable it:
 The Vite `base` path is read from the `VITE_BASE` env var in CI (set to `/<repo>/`), so the
 build works both locally (`/`) and on Pages.
 
+## Deploy (Vercel)
+
+Vercel is the simplest option — it auto-detects Vite and serves at the domain root.
+
+1. Push this repo to GitHub.
+2. On vercel.com: **Add New -> Project -> import this repo -> Deploy** (no settings to change;
+   `vercel.json` sets build = `npm run build`, output = `dist`).
+3. Or from the CLI: `npx vercel` (preview) / `npx vercel --prod` (production).
+
+No `VITE_BASE` is set on Vercel, so the app builds at base `/` automatically. There is no
+backend or database to configure — it is a fully static site.
+
 ## Data & attribution
 
 See `docs/data-sources.md` for the NASA/USGS datasets and tools used, and which paths use live
